@@ -58,7 +58,7 @@ const ALLOWED_FRAME_ANCESTORS = [
 function setCorsHeaders(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, X-IFC-Revision');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 
@@ -75,7 +75,7 @@ proxy.on('proxyRes', (proxyRes, req, res) => {
   // Add CORS headers to upstream response too
   proxyRes.headers['access-control-allow-origin'] = '*';
   proxyRes.headers['access-control-allow-methods'] = 'GET, POST, OPTIONS';
-  proxyRes.headers['access-control-allow-headers'] = 'Content-Type, Authorization, X-Requested-With';
+  proxyRes.headers['access-control-allow-headers'] = 'Content-Type, Authorization, X-Requested-With, X-IFC-Revision';
 
   // Add Content-Security-Policy with frame-ancestors
   const frameAncestors = ALLOWED_FRAME_ANCESTORS.join(' ');

@@ -617,9 +617,10 @@
                 showDashboard(backend);
 
             } catch (err) {
-                loading.style.display = "none";
                 error.innerText = err.message;
                 error.style.display = "block";
+            } finally {
+                loading.style.display = "none";
                 btn.disabled = false;
                 btn.innerText = "Login";
             }
